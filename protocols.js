@@ -18686,5 +18686,501 @@ const PROTOCOLS = [
         { label: "If clinically indicated", tests: ["HBV viral load"] }
       ]
     }
+  },
+
+  // DECEMBER 2026 ST UPDATE PROTOCOLS
+  {
+    key: "BR-BRAVABEAI",
+    cat: "Breast",
+    bcc: true,
+    name: "BRAVABEAI - ABEMACIclib + Aromatase Inhibitor [ER+/HER2- Advanced Breast, 1st-line]",
+    cycle: 28,
+    notes: "ER-positive, HER2-negative advanced or metastatic breast cancer; no prior endocrine treatment for advanced/metastatic disease (up to 1 prior line of chemotherapy allowed). ABEMACIclib 150 mg PO BID continuously plus aromatase inhibitor (letrozole 2.5 mg, anastrozole 1 mg, or exemestane 25 mg) daily. LHRH agonist (goserelin or leuprolide) added for premenopausal women and men. Reduce abemaciclib to once daily for severe hepatic impairment (Child-Pugh C). Discontinue if dose reduction below 50 mg BID required.",
+    drugs: [
+      {
+        name: "ABEMACIclib",
+        dose: 150,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Twice daily, continuously",
+        reducible: true,
+        note: "Discontinue if dose reduction below 50 mg BID required. Reduce to once daily for Child-Pugh C hepatic impairment.",
+        levels: [100, 50]
+      }
+,
+      {
+        name: "Letrozole",
+        dose: 2.5,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Daily continuously",
+        reducible: false,
+        note: "Or anastrozole 1 mg PO daily, or exemestane 25 mg PO daily."
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "GGT", "urea"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "urea"],
+      conditional: [
+        { label: "Day 15 of Cycles 1 and 2", tests: ["CBC & Diff", "total bilirubin", "ALT"] },
+        { label: "Baseline if clinically indicated", tests: ["serum cholesterol", "triglycerides", "ECG"] },
+        { label: "If clinically indicated", tests: ["ECG", "sodium", "potassium", "calcium", "albumin", "magnesium", "alkaline phosphatase", "GGT", "serum cholesterol", "triglycerides", "LH", "FSH", "serum estradiol"] },
+      ]
+    }
+  },
+  {
+    key: "BR-BRAVABFLV",
+    cat: "Breast",
+    bcc: true,
+    name: "BRAVABFLV - ABEMACIclib + Fulvestrant [ER+/HER2- Advanced Breast]",
+    cycle: 28,
+    notes: "ER-positive, HER2-negative advanced or metastatic breast cancer with progression after 1 prior line of endocrine therapy (up to 1 prior line of systemic therapy for advanced/metastatic disease allowed). ABEMACIclib 150 mg PO BID continuously plus fulvestrant 500 mg IM Days 1 and 15 of Cycle 1, then Day 1 every 28 days. LHRH agonist added for premenopausal women and men. Continue fulvestrant on schedule even if abemaciclib is delayed/held. Discontinue abemaciclib if dose reduction below 50 mg BID required.",
+    drugs: [
+      {
+        name: "ABEMACIclib",
+        dose: 150,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Twice daily, continuously",
+        reducible: true,
+        note: "Discontinue if dose reduction below 50 mg BID required. Reduce to once daily for Child-Pugh C hepatic impairment.",
+        levels: [100, 50]
+      }
+,
+      {
+        name: "Fulvestrant",
+        dose: 500,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "IM",
+        days: "Days 1 and 15 (Cycle 1), then Day 1 every 28 days",
+        reducible: false,
+        note: "Administer as two 250 mg injections. Continue even if abemaciclib is delayed/held."
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "GGT", "urea"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "urea"],
+      conditional: [
+        { label: "Day 15 of Cycles 1 and 2", tests: ["CBC & Diff", "total bilirubin", "ALT"] },
+        { label: "Baseline if clinically indicated", tests: ["serum cholesterol", "triglycerides", "ECG"] },
+        { label: "If clinically indicated", tests: ["ECG", "sodium", "potassium", "calcium", "albumin", "magnesium", "alkaline phosphatase", "GGT", "serum cholesterol", "triglycerides", "LH", "FSH", "serum estradiol"] },
+      ]
+    }
+  },
+  {
+    key: "BR-BRLAACPTT",
+    cat: "Breast",
+    bcc: true,
+    name: "BRLAACPTT - DOXOrubicin + CYCLOphosphamide → PERTuzumab + TRASTUZumab + PACLitaxel [Neoadjuvant HER2+ Breast]",
+    cycle: 21,
+    notes: "Neoadjuvant treatment of locally advanced, inflammatory or early-stage HER2-positive breast cancer with planned surgical resection. Phase 1: AC q21d x 4 cycles. Phase 2 (Cycle 5): PERTuzumab 840 mg + TRASTUZumab 8 mg/kg loading Day 1, PACLitaxel Day 2; Cycles 6-8 all drugs Day 1 (PERTuzumab 420 mg, TRASTUZumab 6 mg/kg). Followed by 13 cycles single-agent TRASTUZumab (BRAJTR) for 1 year total. LVEF ≥55% required at baseline, ≥50% prior to Cycle 5. Patients on BRAJACTT may switch if no progression.",
+    drugs: [
+      {
+        name: "DOXOrubicin",
+        dose: 60,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-4)",
+        reducible: true,
+        note: "IV push."
+      }
+,
+      {
+        name: "CYCLOphosphamide",
+        dose: 600,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-4)",
+        reducible: true,
+        note: "IV in 100-250 mL NS over 20-60 minutes."
+      }
+,
+      {
+        name: "PERTuzumab",
+        dose: 420,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycles 6-8 (840 mg loading Cycle 5)",
+        reducible: false,
+        note: "Loading dose 840 mg Cycle 5 Day 1; maintenance 420 mg Cycles 6-8. No dose reductions — held/discontinued for toxicity. Re-load if gap >6 weeks."
+      }
+,
+      {
+        name: "TRASTUZumab",
+        dose: 6,
+        unit: "mg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycle 5 (8 mg/kg loading); 6 mg/kg Cycles 6-8",
+        reducible: false,
+        note: "Loading 8 mg/kg over 90 min. Subsequent 6 mg/kg maintenance. No dose reductions."
+      }
+,
+      {
+        name: "PACLitaxel",
+        dose: 175,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 2 Cycle 5; Day 1 Cycles 6-8",
+        reducible: true,
+        note: "IV in 250-500 mL NS over 3 hours. Non-DEHP bag/tubing with 0.2 micron in-line filter. Hepatic dose adjustment table also applies (135/90 mg/m² tiers).",
+        levels: [150]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff"],
+      cycle: ["CBC & Diff"],
+      conditional: [
+        { label: "Baseline (before Cycle 2)", tests: ["MUGA scan or echocardiogram"] },
+        { label: "Prior to Cycle 5", tests: ["ALT", "total bilirubin", "MUGA scan or echocardiogram"] },
+        { label: "Every 3-4 months until completion", tests: ["MUGA scan or echocardiogram"] },
+        { label: "If clinically indicated", tests: ["creatinine", "GGT", "LDH", "alkaline phosphatase", "total bilirubin", "ALT", "MUGA scan or echocardiogram"] },
+      ]
+    }
+  },
+  {
+    key: "BR-BRLAACPTTG",
+    cat: "Breast",
+    bcc: true,
+    name: "BRLAACPTTG - DOXOrubicin + CYCLOphosphamide → PERTuzumab + TRASTUZumab + PACLitaxel Dose-Dense [Neoadjuvant HER2+ Breast]",
+    cycle: 14,
+    notes: "Dose-dense neoadjuvant HER2+ regimen. Phase 1: AC q14d x 4 cycles with mandatory G-CSF. Phase 2 (Cycle 5, starting 14 or 21 days after Cycle 4 at physician discretion): PERTuzumab 840 mg + TRASTUZumab 8 mg/kg loading Day 1, PACLitaxel Day 2; Cycles 6-8 q21d all drugs Day 1 (PERTuzumab 420 mg, TRASTUZumab 6 mg/kg). Followed by 13 cycles single-agent TRASTUZumab (BRAJTR) for 1 year total. Patients on BRAJACTTG may switch if no progression.",
+    drugs: [
+      {
+        name: "DOXOrubicin",
+        dose: 60,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-4)",
+        reducible: true,
+        note: "IV push."
+      }
+,
+      {
+        name: "CYCLOphosphamide",
+        dose: 600,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-4)",
+        reducible: true,
+        note: "IV in NS 100-250 mL over 20-60 minutes."
+      }
+,
+      {
+        name: "G-CSF",
+        dose: 5,
+        unit: "mcg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "SC",
+        days: "Days 2-8 (Cycles 1-4)",
+        reducible: false,
+        note: "Filgrastim 5 mcg/kg/day Days 2-8, or pegfilgrastim 6 mg Day 2. Not a BC Cancer benefit drug. Do not stop before predicted nadir."
+      }
+,
+      {
+        name: "PERTuzumab",
+        dose: 420,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycles 6-8 (840 mg loading Cycle 5)",
+        reducible: false,
+        note: "Loading dose 840 mg Cycle 5 Day 1; maintenance 420 mg Cycles 6-8. No dose reductions. Re-load if gap >6 weeks."
+      }
+,
+      {
+        name: "TRASTUZumab",
+        dose: 6,
+        unit: "mg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycle 5 (8 mg/kg loading); 6 mg/kg Cycles 6-8",
+        reducible: false,
+        note: "Loading 8 mg/kg over 90 min. Subsequent 6 mg/kg maintenance. No dose reductions."
+      }
+,
+      {
+        name: "PACLitaxel",
+        dose: 175,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 2 Cycle 5; Day 1 Cycles 6-8",
+        reducible: true,
+        note: "IV in 250-500 mL NS over 3 hours. Non-DEHP bag/tubing with 0.2 micron in-line filter.",
+        levels: [150]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff"],
+      cycle: ["CBC & Diff"],
+      conditional: [
+        { label: "Baseline (before Cycle 2)", tests: ["MUGA scan or echocardiogram"] },
+        { label: "Prior to Cycle 5", tests: ["ALT", "total bilirubin", "MUGA scan or echocardiogram"] },
+        { label: "Every 3-4 months until completion", tests: ["MUGA scan or echocardiogram"] },
+        { label: "If clinically indicated", tests: ["creatinine", "GGT", "LDH", "alkaline phosphatase", "total bilirubin", "ALT", "MUGA scan or echocardiogram"] },
+      ]
+    }
+  },
+  {
+    key: "BR-BRLADCARPT",
+    cat: "Breast",
+    bcc: true,
+    name: "BRLADCARPT - DOCEtaxel + CARBOplatin + PERTuzumab + TRASTUZumab [Neoadjuvant HER2+ Breast]",
+    cycle: 21,
+    notes: "Neoadjuvant treatment of locally advanced, inflammatory or early-stage HER2-positive breast cancer with planned surgical resection. Cycle 1: PERTuzumab 840 mg + TRASTUZumab 8 mg/kg loading, DOCEtaxel 75 mg/m², CARBOplatin AUC 6, with mandatory G-CSF. Cycles 2-6: PERTuzumab 420 mg + TRASTUZumab 6 mg/kg maintenance + same DOCEtaxel/CARBOplatin doses. Repeat q21d x 6 cycles, then 11 cycles single-agent TRASTUZumab (BRAJTR) for 1 year total. GFR capped at 125 mL/min for CARBOplatin dosing. LVEF ≥55% required. Patients on BRAJDCARBT may switch if no progression.",
+    drugs: [
+      {
+        name: "DOCEtaxel",
+        dose: 75,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-6)",
+        reducible: true,
+        note: "IV over 60 min, non-DEHP bag/tubing. Dexamethasone 8 mg PO BID x3 days starting day before each dose. Frozen gloves may prevent onycholysis."
+      }
+,
+      {
+        name: "CARBOplatin",
+        dose: 6,
+        unit: "AUC",
+        basis: "auc",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 (Cycles 1-6)",
+        reducible: true,
+        note: "GFR capped at 125 mL/min. IV in 100-250 mL NS over 30 minutes."
+      }
+,
+      {
+        name: "G-CSF",
+        dose: 5,
+        unit: "mcg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "SC",
+        days: "Days 3-9 (Cycles 1-6)",
+        reducible: false,
+        note: "Filgrastim 5 mcg/kg/day for 5-7 doses starting Day 3, or pegfilgrastim 6 mg Day 3. Mandatory — febrile neutropenia risk >20% without it."
+      }
+,
+      {
+        name: "PERTuzumab",
+        dose: 420,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycles 2-6 (840 mg loading Cycle 1)",
+        reducible: false,
+        note: "Loading dose 840 mg Cycle 1; maintenance 420 mg Cycles 2-6. No dose reductions. Re-load if gap >6 weeks."
+      }
+,
+      {
+        name: "TRASTUZumab",
+        dose: 6,
+        unit: "mg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycle 1 (8 mg/kg loading); 6 mg/kg Cycles 2-6",
+        reducible: false,
+        note: "Loading 8 mg/kg over 90 min. Subsequent 6 mg/kg maintenance. No dose reductions."
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "total bilirubin", "GGT", "ALT", "alkaline phosphatase", "creatinine"],
+      cycle: ["CBC & Diff", "creatinine"],
+      conditional: [
+        { label: "Baseline (before Cycle 2)", tests: ["MUGA scan or echocardiogram"] },
+        { label: "Every 3-4 months until completion", tests: ["MUGA scan or echocardiogram"] },
+        { label: "Baseline if clinically indicated", tests: ["LDH"] },
+        { label: "If clinically indicated", tests: ["total bilirubin", "GGT", "ALT", "LDH", "alkaline phosphatase", "MUGA scan or echocardiogram"] },
+      ]
+    }
+  },
+  {
+    key: "BR-BRLAPTTW",
+    cat: "Breast",
+    bcc: true,
+    name: "BRLAPTTW - PERTuzumab + TRASTUZumab + Weekly PACLitaxel [Neoadjuvant HER2+ Breast]",
+    cycle: 21,
+    notes: "Neoadjuvant treatment of locally advanced, inflammatory or early-stage HER2-positive breast cancer with planned surgical resection. Cycle 1: PERTuzumab 840 mg + TRASTUZumab 8 mg/kg loading Day 1, PACLitaxel 80 mg/m² Days 1, 8, 15. Cycles 2-4: PERTuzumab 420 mg + TRASTUZumab 6 mg/kg Day 1, same weekly PACLitaxel schedule. Repeat q21d x 4 cycles, then 13 cycles single-agent TRASTUZumab (BRAJTR) for 1 year total. LVEF ≥55% required.",
+    drugs: [
+      {
+        name: "PERTuzumab",
+        dose: 420,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycles 2-4 (840 mg loading Cycle 1)",
+        reducible: false,
+        note: "Loading dose 840 mg Cycle 1; maintenance 420 mg Cycles 2-4. No dose reductions. Re-load if gap >6 weeks."
+      }
+,
+      {
+        name: "TRASTUZumab",
+        dose: 6,
+        unit: "mg/kg",
+        basis: "weight",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Day 1 Cycle 1 (8 mg/kg loading); 6 mg/kg Cycles 2-4",
+        reducible: false,
+        note: "Loading 8 mg/kg over 90 min. Subsequent 6 mg/kg maintenance. No dose reductions."
+      }
+,
+      {
+        name: "PACLitaxel",
+        dose: 80,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: null,
+        weightCap: null,
+        route: "IV",
+        days: "Days 1, 8 and 15 each cycle",
+        reducible: true,
+        note: "IV over 60 min, non-DEHP bag/tubing with 0.2 micron in-line filter. Reduced to 65 mg/m² after neutropenic sepsis.",
+        levels: [65]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "total bilirubin", "ALT"],
+      cycle: ["CBC & Diff"],
+      conditional: [
+        { label: "Baseline (before Cycle 2)", tests: ["MUGA scan or echocardiogram"] },
+        { label: "Every 3-4 months until completion", tests: ["MUGA scan or echocardiogram"] },
+        { label: "If clinically indicated", tests: ["creatinine", "total bilirubin", "ALT", "MUGA scan or echocardiogram", "ECG"] },
+      ]
+    }
+  },
+  {
+    key: "GI-GIPAVOLAM",
+    cat: "GI",
+    bcc: true,
+    name: "GIPAVOLAM - OLAPArib maintenance [Advanced BRCA-Mutated Platinum-Responsive Pancreatic Cancer]",
+    cycle: 28,
+    notes: "Maintenance therapy for locally advanced unresectable or metastatic pancreatic adenocarcinoma with documented germline/somatic BRCA1/2 mutation, after ≥4 cycles of first-line (preferably platinum-based) chemotherapy with no progression. Initiate within 12 weeks of last chemotherapy cycle. Continue until progression or unacceptable toxicity. Not recommended if CrCl ≤30 mL/min; reduce to 200 mg BID for CrCl 31-50 mL/min.",
+    drugs: [
+      {
+        name: "OLAPArib",
+        dose: 300,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Twice daily, continuously",
+        reducible: true,
+        note: "Dispense 30-day supply in original manufacturer containers with desiccant. Renal impairment (CrCl 31-50): reduce to 200 mg BID.",
+        levels: [250, 200]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "albumin", "sodium", "potassium", "random glucose", "HbA1c"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "ALT"],
+      conditional: [
+        { label: "Baseline if clinically indicated", tests: ["CEA", "CA 19-9", "GGT", "ECG"] },
+        { label: "If clinically indicated", tests: ["CEA", "CA 19-9", "alkaline phosphatase", "albumin", "GGT", "sodium", "potassium", "random glucose", "HbA1c", "ECG", "CBC & Diff (Day 14)"] },
+        { label: "On warfarin", tests: ["weekly INR until stable, then prior to each cycle"] },
+      ]
+    }
+  },
+  {
+    key: "GU-UGUPTALENZ",
+    cat: "GU",
+    bcc: true,
+    name: "UGUPTALENZ - TALAZOparib + ENZALUTamide [Metastatic Castration-Resistant Prostate Cancer, 1st-line]",
+    cycle: 28,
+    notes: "Previously untreated mCRPC with confirmed HRR gene mutation (ATM, ATR, BRCA1, BRCA2, CDK12, CHEK2, FANCA, MLH1, MRE11A, NBN, PALB2, RAD51C) in patients who are inappropriate chemotherapy candidates and ARPI/PARP-inhibitor naive. Maintain androgen deprivation therapy unless prior bilateral orchiectomy. BC Cancer Compassionate Access Program (CAP) approval required prior to treatment. Treat continuously until progression or unacceptable toxicity. Not recommended if CrCl ≤30 mL/min (moderate renal impairment 30-59: talazoparib 0.35 mg daily; severe 15-29: 0.25 mg daily).",
+    drugs: [
+      {
+        name: "TALAZOparib",
+        dose: 0.5,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Once daily, continuously",
+        reducible: true,
+        note: "Delay initiation until hematological counts recover in patients previously treated with myelosuppressive therapy. Renal dose reduction for CrCl <60 mL/min — see Dose Modifications.",
+        levels: [0.35, 0.25, 0.1]
+      }
+,
+      {
+        name: "ENZALUTamide",
+        dose: 160,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Once daily, continuously",
+        reducible: true,
+        note: "Monitor blood pressure q2 weeks for first 3 months (QTc prolongation, seizure, and hypertension risk).",
+        levels: [120, 80]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "sodium", "potassium", "PSA", "testosterone", "blood pressure"],
+      cycle: ["CBC & Diff", "PSA", "blood pressure"],
+      conditional: [
+        { label: "Cycle 1, Days 8, 15, 22", tests: ["CBC & Diff"] },
+        { label: "Cycle 2, Day 15", tests: ["CBC & Diff"] },
+        { label: "Baseline if clinically indicated", tests: ["random glucose", "ECG"] },
+        { label: "If clinically indicated", tests: ["creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "sodium", "potassium", "testosterone", "random glucose", "ECG"] },
+      ]
+    }
   }
 ]; // end PROTOCOLS
