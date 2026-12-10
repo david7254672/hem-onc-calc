@@ -19182,5 +19182,39 @@ const PROTOCOLS = [
         { label: "If clinically indicated", tests: ["creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "sodium", "potassium", "testosterone", "random glucose", "ECG"] },
       ]
     }
+  },
+  {
+    key: "GI-UGIAVFRU",
+    cat: "GI",
+    bcc: true,
+    name: "UGIAVFRU - FRUQUINtinib [Advanced Colorectal Cancer]",
+    cycle: 28,
+    notes: "Unresectable or metastatic colorectal (or appendiceal/small bowel) adenocarcinoma, previously treated with (or not candidates for) fluoropyrimidine/oxaliplatin/irinotecan chemotherapy, anti-VEGF therapy, anti-EGFR therapy (if RAS wild-type), trifluridine-tipiracil, an immune checkpoint inhibitor (if MSI-H/dMMR), and a BRAF inhibitor (if BRAF-mutant). BC Cancer Compassionate Access Program (CAP) approval required prior to treatment. Avoid in symptomatic/unstable CNS metastases. Caution with recent thromboembolic events/stroke/TIA, uncontrolled hypertension, aneurysm history, or concurrent anticoagulation. Monitor BP daily for first 2 cycles; monitor for hepatotoxicity, hemorrhage, proteinuria, PPE, GI perforation, and PRES. Hold 2 weeks before and after major surgery. Avoid strong CYP3A inducers. Continue until progression or unacceptable toxicity.",
+    drugs: [
+      {
+        name: "FRUQUINtinib",
+        dose: 5,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Days 1-21, then 7 days off",
+        reducible: true,
+        note: "Repeat every 28 days. Dose-hold/reduce for hepatotoxicity, hypertension, hemorrhage, proteinuria, or PPE — see protocol dose modification tables.",
+        levels: [4, 3]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "ALT", "alkaline phosphatase", "total bilirubin", "albumin", "INR", "TSH", "urinalysis for protein", "blood pressure"],
+      cycle: ["CBC & Diff", "ALT", "total bilirubin", "urinalysis for protein", "blood pressure"],
+      conditional: [
+        { label: "Baseline if clinically indicated", tests: ["creatinine", "CEA", "CA 19-9", "GGT", "ECG"] },
+        { label: "Every 2 weeks during Cycles 1-2", tests: ["ALT", "total bilirubin"] },
+        { label: "If clinically indicated", tests: ["creatinine", "weekly INR", "TSH", "alkaline phosphatase", "sodium", "potassium", "calcium", "magnesium", "total cholesterol", "triglycerides", "ECG", "CEA", "CA 19-9"] },
+        { label: "If urinalysis ≥1 g/L or dipstick ≥2+ protein", tests: ["24-hour urine for protein"] },
+        { label: "On warfarin", tests: ["weekly INR until stable, then prior to each cycle"] },
+      ]
+    }
   }
 ]; // end PROTOCOLS
