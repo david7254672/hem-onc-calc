@@ -5596,27 +5596,45 @@ const PROTOCOLS = [
     bcc: true,
     name: "LKCMLI - iMAtinib [CML / Ph+ ALL]",
     cycle: null,
-    notes: "CML chronic phase: 400 mg PO daily. CML accelerated phase: 600 mg PO daily (may increase to 400 mg BID in non-responders). CML blast phase / Ph+ ALL: 600 mg PO daily. Discontinue if no response after 90 days. Monitor BCR/ABL PCR every 3 months.",
+    notes: "Ph+ CML (by cytogenetics, FISH or PCR) in chronic, accelerated or blast phase, or Ph+ acute leukemia including Ph+ ALL. Choose ONE dose row by disease phase. Continuous daily dosing. May be combined with busulfan, dexamethasone, hydroxyUREA, interferon, melphalan or predniSONE. HEPATIC: if bilirubin >3×ULN or ALT >5×ULN, hold until bilirubin <1.5×ULN and ALT <2.5×ULN, then resume at 300 mg daily (chronic phase) or 400 mg daily (accelerated/blast). RENAL: no dose modification required, but iMAtinib is associated with renal toxicity. Edema/fluid retention is dose related (especially ≥600 mg/day): monitor weight; manage with diuretics, supportive measures or dose reduction. Potent CYP450 inhibitor — check drug interactions. Highly effective contraception required; contraindicated in pregnancy. Moderate hepatitis B reactivation risk: if HBsAg or HBcoreAb positive, prophylaxis per SCHBV.",
     drugs: [
       {
-        name: "iMAtinib",
+        name: "iMAtinib — chronic phase",
         dose: 400,
         unit: "mg",
         basis: "flat",
         max: null,
         weightCap: null,
         route: "PO",
-        days: "Daily (continuous)",
+        days: "Once daily, continuous (CML chronic phase only)",
         reducible: true,
-        note: "CML chronic phase: 400 mg/day. Accelerated/blast phase or Ph+ ALL: 600 mg/day (may escalate to 400 mg BID). Dose-reduce for hematologic or hepatic toxicity."
+        note: "ANC <1.0 or platelets <50: hold until ANC ≥1.5 and platelets ≥75, then resume at 400 mg daily (1st occurrence) or 300 mg daily (2nd occurrence).",
+        levels: [300]
+      },
+      {
+        name: "iMAtinib — accelerated / blast phase, Ph+ acute leukemia",
+        dose: 600,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Once daily, continuous (instead of the chronic-phase dose)",
+        reducible: true,
+        note: "Non-responders may increase to 400 mg BID. Discontinue if no response after 90 days. ANC <0.5 or platelets <10: if cytopenia unrelated to disease, reduce to 400 mg daily; if it persists 2 weeks, 300 mg daily; if it persists 4 weeks, hold until ANC ≥1.0 and platelets ≥20, then resume at 300 mg daily.",
+        levels: [400, 300]
       }
     ],
     labs: {
-      baseline: ["CBC & Diff", "ALT", "total bilirubin", "urea", "creatinine", "body weight", "bone marrow exam with cytogenetics", "BCR/ABL FISH or RT-PCR", "HBsAg", "HBsAb", "HBcoreAb"],
+      baseline: ["CBC & Diff", "ALT", "total bilirubin", "urea", "creatinine", "body weight", "bone marrow exam with cytogenetics", "FISH", "RT-PCR for BCR/ABL", "HBsAg", "HBsAb", "HBcoreAb"],
       cycle: ["CBC & Diff", "creatinine", "uric acid", "ALT", "total bilirubin"],
       conditional: [
-        { label: "Every 3 months (stable)", tests: ["CBC & Diff", "creatinine", "ALT", "total bilirubin", "peripheral blood BCR/ABL QPCR"] },
-        { label: "If clinically indicated", tests: ["HBV viral load"] }
+        { label: "First month, every 1–2 weeks (dose modification)", tests: ["CBC & Diff", "ALT", "total bilirubin"] },
+        { label: "Weekly until complete hematologic response, then monthly", tests: ["CBC & Diff"] },
+        { label: "Weekly until stable, then monthly", tests: ["creatinine", "uric acid", "ALT", "total bilirubin"] },
+        { label: "Every 3 months (after 6 months, if clinically stable)", tests: ["CBC & Diff", "creatinine", "uric acid", "ALT", "total bilirubin"] },
+        { label: "Every 3 months (all patients)", tests: ["peripheral blood BCR/ABL QPCR"] },
+        { label: "If clinically indicated", tests: ["HBV viral load", "bone marrow aspirate and biopsy"] }
       ]
     }
   },
@@ -6301,6 +6319,75 @@ const PROTOCOLS = [
     }
   },
   {
+    key: "MY-MYCARDEX",
+    cat: "Multiple Myeloma",
+    bcc: true,
+    name: "MYCARDEX - Carfilzomib + Dexamethasone ± Cyclophosphamide [Multiple Myeloma — Relapsed/Refractory]",
+    cycle: 28,
+    notes: "Relapsed/refractory multiple myeloma, ≥1 prior therapy. Excludes carfilzomib-refractory disease (prior bortezomib/ixazomib exposure or refractoriness allowed), pregnancy and lactation. Repeat every 28 days until progression or unacceptable toxicity. Carfilzomib BSA capped at 2.2 m². PREHYDRATION: Cycle 1, 250 mL NS IV over 30 min before each carfilzomib dose; optional in later cycles; use with caution (transient cardiac contractility impairment, fluid overload). Vital signs before each infusion; in Cycle 1 observe 30 min after each infusion. If no steroid in the regimen and infusion reactions are a concern, optional dexamethasone 4 mg PO/IV 30 min to 4 h before carfilzomib. Cautions: CrCl <15 mL/min, history of CHF, uncontrolled hypertension, platelets <30, ANC <1.0, ALT >3×ULN, bilirubin >2×ULN. VZV prophylaxis (valACYclovir 500 mg PO daily) unless contraindicated. High hepatitis B reactivation risk: if HBsAg or HBcoreAb positive, prophylaxis per SCHBV. Stop carfilzomib immediately if TTP/microangiopathy suspected.",
+    drugs: [
+      {
+        name: "Carfilzomib — Cycle 1 Day 1 (step-up dose)",
+        dose: 20,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: 44,
+        weightCap: null,
+        route: "IV in 100 mL D5W over 30 min",
+        days: "Cycle 1, Day 1 ONLY",
+        reducible: false,
+        note: "Max 44 mg = 20 mg/m² × BSA cap 2.2 m². Prehydrate with 250 mL NS IV over 30 min."
+      },
+      {
+        name: "Carfilzomib",
+        dose: 70,
+        unit: "mg/m²",
+        basis: "bsa",
+        max: 154,
+        weightCap: null,
+        route: "IV in 100 mL D5W over 30 min",
+        days: "Cycle 1: Days 8, 15; Cycle 2 onward: Days 1, 8, 15",
+        reducible: true,
+        note: "Max 154 mg = 70 mg/m² × BSA cap 2.2 m² (cap also applies at reduced levels). Infusion time unchanged if dose modified. Day 1 platelets 30–49: consider reducing 1 level. Platelets <30 or ANC <0.5: may proceed, consider reducing 1 level if treatment related. Recurrent platelets <30: delay until ≥30, then consider reducing 1 level. Recurrent ANC <0.5: may proceed, consider reducing 1 level if treatment related. SCr ≥2× baseline or CrCl <15 mL/min: delay, resume 1 level lower once within 25% of baseline. Other Grade 3–4 non-hematologic toxicity: delay, consider reducing 1 level. On dialysis: give after dialysis.",
+        levels: [56, 45, 36, 27]
+      },
+      {
+        name: "Dexamethasone",
+        dose: 40,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO, preferably in the morning",
+        days: "Days 1, 8, 15, 22",
+        reducible: true,
+        note: "Age ≥75 years: starting dose 20 mg weekly (50%). May vary 4–40 mg weekly by toxicity and tolerance; predniSONE 10–100 mg weekly may be substituted."
+      },
+      {
+        name: "Cyclophosphamide (OPTIONAL)",
+        dose: 500,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO, morning may be preferred",
+        days: "Days 1, 8, 15, 22 (if using)",
+        reducible: true,
+        note: "Optional, to increase response. Alternative: 50 mg PO once every 2 days. Day 1 ANC <0.5 or platelets <50: delay until recovery. CrCl <10 mL/min: 75% (physician may give full dose). On hemodialysis: give after dialysis. No hepatic adjustment."
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "calcium", "albumin", "phosphate", "LDH", "random glucose", "serum protein electrophoresis", "serum free light chain levels", "immunoglobulin panel (IgA, IgG, IgM)", "HCAb", "HBsAg", "HBsAb", "HBcoreAb", "beta-2 microglobulin"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "ALT", "alkaline phosphatase", "calcium", "albumin", "phosphate", "LDH", "serum protein electrophoresis", "serum free light chain levels"],
+      conditional: [
+        { label: "Every 4 weeks (optional/encouraged)", tests: ["urine protein electrophoresis", "immunoglobulin panel (IgA, IgG, IgM)"] },
+        { label: "Baseline and every 4 weeks if clinically indicated", tests: ["urea", "sodium", "potassium"] },
+        { label: "Days 8, 15, 22 (optional if pre-cycle cytopenias, hypercalcemia, hepatic or renal dysfunction)", tests: ["CBC & Diff", "creatinine", "sodium", "potassium", "total bilirubin", "ALT", "alkaline phosphatase", "calcium", "albumin", "phosphate"] },
+        { label: "If clinically indicated", tests: ["HBV viral load"] }
+      ]
+    }
+  },
+  {
     key: "MY-MYCARLD",
     cat: "Multiple Myeloma",
     bcc: true,
@@ -6313,12 +6400,12 @@ const PROTOCOLS = [
         dose: 56,
         unit: "mg/m²",
         basis: "bsa",
-        max: null,
+        max: 123.2,
         weightCap: null,
         route: "IV",
         days: "Cycle 1: 20 mg/m² Day 1, then 56 mg/m² Days 8 and 15; Cycles 2–18: 56 mg/m² Days 1, 8, 15 (BSA capped at 2.2 m²)",
         reducible: true,
-        note: "Cycle 1 Day 1 dose is 20 mg/m² (ramp-up). IV in 100 mL D5W over 30 min. Vital signs prior to each infusion; observe 30 min post-infusion in Cycle 1 only. Dose level table: 56 → 45 → 36 → 27 mg/m².",
+        note: "Max 123.2 mg = 56 mg/m² × BSA cap 2.2 m² (cap also applies at reduced levels). Cycle 1 Day 1 dose is 20 mg/m² (ramp-up; max 44 mg). IV in 100 mL D5W over 30 min. Vital signs prior to each infusion; observe 30 min post-infusion in Cycle 1 only. Dose level table: 56 → 45 → 36 → 27 mg/m².",
         levels: [45, 36]
       },
       {
@@ -7396,12 +7483,12 @@ const PROTOCOLS = [
         dose: 70,
         unit: "mg/m²",
         basis: "bsa",
-        max: null,
+        max: 154,
         weightCap: null,
         route: "IV in 100 mL D5W over 30 minutes",
         days: "Cycle 1: Day 1 (20 mg/m²), Days 8, 15 (70 mg/m²); Cycle 2+: Days 1, 8, 15",
         reducible: true,
-        note: "BSA capped at 2.2 m². Cycle 1 Day 1 use 20 mg/m² (ramp-up). Dose levels: 0=70, −1=56, −2=45, −3=36, −4=27 mg/m².",
+        note: "Max 154 mg = 70 mg/m² × BSA cap 2.2 m² (cap also applies at reduced levels). Cycle 1 Day 1 use 20 mg/m² (ramp-up; max 44 mg). Dose levels: 0=70, −1=56, −2=45, −3=36, −4=27 mg/m².",
         levels: [56, 45]
       },
       {
@@ -19214,6 +19301,109 @@ const PROTOCOLS = [
         { label: "If clinically indicated", tests: ["creatinine", "weekly INR", "TSH", "alkaline phosphatase", "sodium", "potassium", "calcium", "magnesium", "total cholesterol", "triglycerides", "ECG", "CEA", "CA 19-9"] },
         { label: "If urinalysis ≥1 g/L or dipstick ≥2+ protein", tests: ["24-hour urine for protein"] },
         { label: "On warfarin", tests: ["weekly INR until stable, then prior to each cycle"] },
+      ]
+    }
+  },
+
+  // =========================================================
+  // SARCOMA (BC Cancer SA series)
+  // =========================================================
+  {
+    key: "SA-SAAJGI",
+    cat: "Sarcoma",
+    bcc: true,
+    name: "SAAJGI - iMAtinib [GIST — Adjuvant, High Risk]",
+    cycle: 28,
+    notes: "Completely resected GIST, c-kit positive (DOG1 confirmation) or c-kit negative with an iMAtinib-responsive mutation, at high risk of recurrence (5-year relapse-free survival <60% on Gold nomogram, ≥80 points). Continue for 3 years after resection. HEPATIC: if bilirubin >3×ULN or ALT >5×ULN, hold until bilirubin <1.5×ULN and ALT <2.5×ULN, then resume at 300 mg daily. No reduction for Grade 3–4 anemia. Do NOT replace a dose lost to vomiting. Edema: track weight; diuretics if gain >2 kg in one week. Potent CYP450 inhibitor: with warfarin, monitor INR more closely, especially at initiation and dose changes. If clinical CHF occurs, measure LVEF. Highly effective contraception required; contraindicated in pregnancy. If HBsAg or HBcoreAb positive: entecavir 0.5 mg PO daily during treatment and for 6 months after.",
+    drugs: [
+      {
+        name: "iMAtinib",
+        dose: 400,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Once daily, continuous, for 3 years after resection",
+        reducible: true,
+        note: "ANC <1.0 or platelets <50 (Grade 3–4): hold until ≤Grade 1, resume at 300 mg daily; 2nd occurrence, resume at 200 mg daily. Non-hematologic Grade 2: hold until ≤Grade 1, resume same dose; recurs, 300 mg daily; recurs again, 200 mg daily. Grade 3–4: hold until ≤Grade 1, resume at 300 mg daily; recurs, 200 mg daily.",
+        levels: [300, 200]
+      }
+    ],
+    labs: {
+      baseline: ["HBsAg", "HBcoreAb"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"],
+      conditional: [
+        { label: "At least every 3 months (after Cycle 3)", tests: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"] },
+        { label: "On warfarin (more frequent at initiation)", tests: ["INR"] },
+        { label: "Every 4–6 months in Years 1–3 on drug (off drug: every 3–4 months × 2 years, then every 6–12 months to 10 years)", tests: ["CT abdomen and pelvis"] },
+        { label: "Yearly", tests: ["chest x-ray"] }
+      ]
+    }
+  },
+  {
+    key: "SA-SAAVGI",
+    cat: "Sarcoma",
+    bcc: true,
+    name: "SAAVGI - iMAtinib 400 mg daily [GIST — Advanced]",
+    cycle: 28,
+    notes: "Advanced GIST not amenable to surgery or other local therapy; c-kit/DOG1 positive, or c-kit negative with an iMAtinib-responsive mutation. Assess response at 3 months, then every 3 months. Continue until progression, then consider dose escalation per SAAVGIDD; localized progression may suit surgery or RFA. Intratumoral or intra-abdominal hemorrhage (~5%, may be life threatening) can mimic progression on CT. HEPATIC: if bilirubin >3×ULN or ALT >5×ULN, hold until bilirubin <1.5×ULN and ALT <2.5×ULN, then resume at 300 mg daily. No reduction for Grade 3–4 anemia. Do NOT replace a dose lost to vomiting. Edema: track weight; diuretics if gain >2 kg in one week. Potent CYP450 inhibitor: with warfarin, monitor INR more closely, especially at initiation and dose changes. If clinical CHF occurs, measure LVEF. Highly effective contraception required; contraindicated in pregnancy. If HBsAg or HBcoreAb positive: entecavir 0.5 mg PO daily during treatment and for 6 months after.",
+    drugs: [
+      {
+        name: "iMAtinib",
+        dose: 400,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "Once daily, continuous",
+        reducible: true,
+        note: "ANC <1.0 or platelets <50 (Grade 3–4): hold until ≤Grade 1, resume at 300 mg daily; 2nd occurrence, resume at 200 mg daily. Non-hematologic Grade 2: hold until ≤Grade 1, resume same dose; recurs, 300 mg daily; recurs again, 200 mg daily. Grade 3–4: hold until ≤Grade 1, resume at 300 mg daily; recurs, 200 mg daily.",
+        levels: [300, 200]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH", "HBsAg", "HBcoreAb"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"],
+      conditional: [
+        { label: "At least every 3 months (after Cycle 3)", tests: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"] },
+        { label: "On warfarin (more frequent at initiation)", tests: ["INR"] },
+        { label: "Every 3–4 months on drug (may modify after 6 months of stability)", tests: ["CT abdomen and pelvis"] },
+        { label: "Yearly", tests: ["chest x-ray"] }
+      ]
+    }
+  },
+  {
+    key: "SA-SAAVGIDD",
+    cat: "Sarcoma",
+    bcc: true,
+    name: "SAAVGIDD - iMAtinib 400 mg BID (800 mg/day) [GIST — Advanced, after 400 mg daily or exon 9]",
+    cycle: 28,
+    notes: "Advanced GIST not amenable to surgery or other local therapy that has progressed on iMAtinib 400 mg daily, or has a demonstrated exon 9 mutation; c-kit/DOG1 positive, or c-kit negative with an iMAtinib-responsive mutation. Continue until progression. Intratumoral or intra-abdominal hemorrhage (~5%, may be life threatening) can mimic progression on CT. HEPATIC: if bilirubin >3×ULN or ALT >5×ULN, hold until bilirubin <1.5×ULN and ALT <2.5×ULN, then resume at 300 mg BID. No reduction for Grade 3–4 anemia. Do NOT replace a dose lost to vomiting. Edema: track weight; diuretics if gain >2 kg in one week. Potent CYP450 inhibitor: with warfarin, monitor INR more closely, especially at initiation and dose changes. If clinical CHF occurs, measure LVEF. Highly effective contraception required; contraindicated in pregnancy. If HBsAg or HBcoreAb positive: entecavir 0.5 mg PO daily during treatment and for 6 months after.",
+    drugs: [
+      {
+        name: "iMAtinib",
+        dose: 400,
+        unit: "mg",
+        basis: "flat",
+        max: null,
+        weightCap: null,
+        route: "PO",
+        days: "TWICE daily, continuous (dose shown is per dose; total 800 mg/day)",
+        reducible: true,
+        note: "ANC <1.0 or platelets <50 (Grade 3–4): hold until ≤Grade 1, resume at same dose (400 mg BID); 2nd occurrence, resume at 300 mg BID. Non-hematologic Grade 2: hold until ≤Grade 1, resume same dose; recurs, 300 mg BID; recurs again, 200 mg BID. Grade 3–4: hold until ≤Grade 1, resume at 300 mg BID; recurs, 200 mg BID.",
+        levels: [300, 200]
+      }
+    ],
+    labs: {
+      baseline: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH", "HBsAg", "HBcoreAb"],
+      cycle: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"],
+      conditional: [
+        { label: "At least every 3 months (after Cycle 3)", tests: ["CBC & Diff", "creatinine", "total bilirubin", "alkaline phosphatase", "ALT", "LDH"] },
+        { label: "On warfarin (more frequent at initiation)", tests: ["INR"] },
+        { label: "Every 3–4 months on drug (may modify after 6 months of stability)", tests: ["CT abdomen and pelvis"] },
+        { label: "Yearly", tests: ["chest x-ray"] }
       ]
     }
   }
