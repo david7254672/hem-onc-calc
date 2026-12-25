@@ -103,7 +103,7 @@ Anthropic-inspired color scheme via CSS variables:
 
 ## Protocol Categories
 Current categories in the category dropdown (match exactly with `cat` strings in protocol entries):
-`Lymphoma` | `Myeloid` | `Multiple Myeloma` | `Breast` | `Lung` | `GI` | `GU` | `Gyne`
+`Lymphoma` | `Myeloid` | `Multiple Myeloma` | `Breast` | `Lung` | `GI` | `GU` | `Gyne` | `Sarcoma`
 
 BC Cancer protocols (Mar 2025) are tagged `bcc: true` and show the BC Cancer badge. Total protocol count: 433 (post PR 13). For exact per-category counts, grep with a format-agnostic pattern (entries use both `cat: "X"` and `cat:"X"` formats): `grep -cE 'cat\s*:\s*"Lymphoma"' protocols.js`.
 
@@ -124,6 +124,7 @@ BC Cancer protocol PDFs (Mar 2025 release) are organized under `./Chemo protocol
 | `LU/source-pdfs/` | Lung (LU + ULU) | 47 | Lung |
 | `LY/source-pdfs/` | Lymphoma / CLL (LY + ULY) | 88 | Lymphoma |
 | `MY/source-pdfs/` | Multiple Myeloma (MY + UMY) | 21 | Multiple Myeloma |
+| `SA/source-pdfs/` | Sarcoma (SA) | 3 | Sarcoma |
 | `inbox/` | Ad-hoc / pending | 0 | (drop here, sort later) |
 
 Each `<SITE>/` may also contain `intermediate/` (pdfplumber extracts, batch JSON) and `output/` (prior extraction work artifacts) — historical, not consumed by anything live.
